@@ -1,0 +1,35 @@
+Prompts utilizados para establecer principios de seguridad en localStorage y manejo de errores/validaciones:
+
+1) Principios para uso seguro de localStorage:
+"Eres un asistente que debe recomendar y aplicar buenas prácticas para almacenar datos en localStorage en una aplicación React. Devuelve una lista concisa de reglas y ejemplos de código para:
+- evitar inyección XSS al guardar y leer strings (sanitizar/escapar entradas y no ejecutar HTML)
+- no guardar contraseñas en texto plano (solo tokens/identificadores no sensibles) y usar alternativas seguras
+- validar y normalizar datos antes de persistir
+- manejar parseo JSON con try/catch y restaurar a estado por defecto si el dato está corrupto
+- usar prefijos de clave para la app (ej. gympro_) y TTL manual si es necesario
+- ejemplo de función segura: safeGet(key, defaultValue), safeSet(key, value)
+Responde en español y proporciona snippets cortos." 
+
+2) Manejo de errores y validaciones en peticiones API:
+"Eres un asistente que genera patrones seguros y robustos para peticiones Fetch/Axios en React. Indica:
+- uso de try/catch (o .catch en promesas) y AbortController para timeouts/cancelaciones
+- cómo propagar y mostrar errores amigables en UI (estado error + mensajes visibles)
+- validación de respuestas (comprobar response.ok y validar JSON)
+- reintentos cortos opcionales y backoff
+- ejemplos de hook que maneje data/loading/error y devuelva execute()
+Devuelve ejemplos en español y fragmentos de código." 
+
+3) Prompt para sanitización de inputs y prevención XSS:
+"Genera funciones de sanitización para entradas de formulario en el frontend en JS. Deben:
+- eliminar etiquetas HTML peligrosas
+- recortar largos y normalizar espacios
+- escapar output mostrado en DOM
+- ejemplo de sanitizeInput(value) y safeInnerText(element, value)
+Provee la explicación breve del porqué en español." 
+
+Notas de uso:
+- Guardar credenciales sensibles en localStorage está desaconsejado; usar solo identificadores/tokens con expiración y aplicar refresco en backend.
+- Siempre envolver `JSON.parse()` en try/catch y validar la estructura del objeto.
+- Mostrar mensajes de error en UI con `role="status" aria-live="polite"` para accesibilidad.
+
+Estos prompts fueron usados para guiar las decisiones de implementación en el proyecto (validaciones en `src/pages/Registro.jsx`, manejo de localStorage en `src/pages/Admin.jsx` y `src/pages/SuplementosGymPro.jsx`, y el hook `src/hooks/useApi.js`).

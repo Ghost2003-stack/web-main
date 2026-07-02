@@ -1,0 +1,396 @@
+/* 
+   Estilos del Widget de Accesibilidad Premium (Vanilla JS)
+   Diseño cohesivo con la paleta de colores de Suplementos Gym Pro (Negro, Naranja, Amarillo)
+*/
+
+:root {
+  --aw-primary-gradient: linear-gradient(135deg, #ff6b35, #f7931e);
+  --aw-bg-panel: rgba(22, 22, 22, 0.96);
+  --aw-border-color: rgba(255, 107, 53, 0.4);
+  --aw-border-color-active: #ff6b35;
+  --aw-text-main: #ffffff;
+  --aw-text-muted: #a0aec0;
+  --aw-text-accent: #ff9a51;
+  --aw-btn-bg: #2d2d2d;
+  --aw-btn-bg-hover: #3d3d3d;
+  --aw-focus-outline: 3px solid #ffbf00;
+  --aw-size: 56px;
+  --aw-panel-width: 360px;
+}
+
+/* Botón Flotante de Accesibilidad */
+.aw-floating-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: var(--aw-size);
+  height: var(--aw-size);
+  border-radius: 50%;
+  background: var(--aw-primary-gradient);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(255, 107, 53, 0.35);
+  border: none;
+  cursor: pointer;
+  z-index: 99999;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.aw-floating-btn:hover {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 12px 28px rgba(255, 107, 53, 0.5);
+}
+.aw-floating-btn:focus-visible {
+  outline: var(--aw-focus-outline);
+  outline-offset: 3px;
+}
+.aw-floating-btn .aw-tooltip {
+  position: absolute;
+  right: 70px;
+  bottom: 12px;
+  background: #111;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid var(--aw-border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  display: none;
+}
+.aw-floating-btn:hover .aw-tooltip,
+.aw-floating-btn:focus-visible .aw-tooltip {
+  display: block;
+}
+
+/* Panel Principal de Accesibilidad */
+.aw-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 90px;
+  width: var(--aw-panel-width);
+  max-width: calc(100% - 40px);
+  background: var(--aw-bg-panel);
+  color: var(--aw-text-main);
+  border-radius: 16px;
+  border: 2px solid var(--aw-border-color);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+  z-index: 99998;
+  display: none;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+.aw-panel[aria-hidden="false"] {
+  display: block;
+  animation: awFadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Cabecera del Panel */
+.aw-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--aw-primary-gradient);
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--aw-border-color);
+}
+.aw-panel-header h2 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.aw-close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #ffffff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.aw-close-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: rotate(90deg);
+}
+.aw-close-btn:focus-visible {
+  outline: var(--aw-focus-outline);
+}
+
+/* Cuerpo del Panel */
+.aw-panel-body {
+  padding: 20px;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+/* Barra de Scroll Personalizada */
+.aw-panel-body::-webkit-scrollbar {
+  width: 6px;
+}
+.aw-panel-body::-webkit-scrollbar-track {
+  background: #151515;
+}
+.aw-panel-body::-webkit-scrollbar-thumb {
+  background: var(--aw-border-color);
+  border-radius: 3px;
+}
+.aw-panel-body::-webkit-scrollbar-thumb:hover {
+  background: var(--aw-border-color-active);
+}
+
+/* Secciones Internas */
+.aw-section {
+  margin-bottom: 24px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+  padding-bottom: 20px;
+}
+.aw-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.aw-section-title {
+  color: var(--aw-text-accent);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 14px 0;
+  text-shadow: 0 0 10px rgba(255, 107, 53, 0.15);
+}
+
+/* Controles de Tamaño de Texto */
+.aw-sizer-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.aw-sizer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.aw-action-btn {
+  width: 46px;
+  height: 44px;
+  background: var(--aw-btn-bg);
+  border: 1px solid var(--aw-border-color);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+.aw-action-btn:hover {
+  background: var(--aw-btn-bg-hover);
+  border-color: var(--aw-border-color-active);
+}
+.aw-action-btn:focus-visible {
+  outline: var(--aw-focus-outline);
+}
+#aw-font-indicator {
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  background: #111;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.aw-reset-size-btn {
+  background: transparent;
+  border: 1px dashed var(--aw-border-color);
+  color: var(--aw-text-muted);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.aw-reset-size-btn:hover {
+  border-color: var(--aw-border-color-active);
+  color: #fff;
+  background: rgba(255, 107, 53, 0.05);
+}
+.aw-reset-size-btn:focus-visible {
+  outline: var(--aw-focus-outline);
+}
+
+/* Grillas de Opciones (Pills) */
+.aw-options-grid {
+  margin-top: 14px;
+}
+.aw-grid-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--aw-text-muted);
+  margin-bottom: 8px;
+}
+.aw-grid-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.aw-grid-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.aw-option-pill {
+  background: var(--aw-btn-bg);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--aw-text-main);
+  padding: 10px 6px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.aw-option-pill:hover {
+  background: var(--aw-btn-bg-hover);
+  border-color: var(--aw-border-color-active);
+}
+.aw-option-pill:focus-visible {
+  outline: var(--aw-focus-outline);
+}
+
+/* Estilo seleccionado de Pills */
+.aw-option-pill.aw-active, 
+.aw-radio.aw-active {
+  background: var(--aw-primary-gradient) !important;
+  color: #ffffff !important;
+  border-color: var(--aw-border-color-active) !important;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+}
+
+/* Opciones de Contraste Verticales */
+.aw-contrast-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.aw-contrast-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--aw-btn-bg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.aw-contrast-option:hover {
+  background: var(--aw-btn-bg-hover);
+  border-color: var(--aw-border-color-active);
+}
+.aw-contrast-option:focus-visible {
+  outline: var(--aw-focus-outline);
+}
+.aw-contrast-preview {
+  width: 44px;
+  height: 24px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Fila de Interruptores (Checkbox) */
+.aw-toggle-row {
+  margin-bottom: 12px;
+}
+.aw-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+.aw-checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #ff6b35;
+  cursor: pointer;
+  margin: 0;
+}
+
+/* Botón Restablecer Todo */
+.aw-reset-all-btn {
+  width: 100%;
+  padding: 12px;
+  background: #a92020;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.aw-reset-all-btn:hover {
+  background: #c62828;
+  transform: translateY(-1px);
+}
+.aw-reset-all-btn:focus-visible {
+  outline: var(--aw-focus-outline);
+}
+
+/* Accesibilidad Focusable */
+.aw-focusable:focus-visible {
+  outline: var(--aw-focus-outline);
+  outline-offset: 2px;
+}
+
+/* Animaciones */
+@keyframes awFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Soporte de accesibilidad para bajo movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .aw-panel[aria-hidden="false"] {
+    animation: none;
+  }
+  .aw-floating-btn, .aw-close-btn, .aw-reset-all-btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}
